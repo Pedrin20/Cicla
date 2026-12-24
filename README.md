@@ -1,36 +1,74 @@
-# Cicla
+# 🌸 Cicla — Acompanhe seu ciclo, conheça seu corpo.
 
-MVP em português com Expo SDK 58, TypeScript e Expo Router. Não requer conta ou servidor. Use dados fictícios durante a validação.
+O **Cicla** é um aplicativo mobile de acompanhamento menstrual desenvolvido para ajudar mulheres a monitorar seu ciclo, registrar sintomas e compreender melhor os padrões do próprio corpo.
 
-## Executar
+Com uma interface intuitiva, experiência personalizada e foco em privacidade, o aplicativo reúne informações importantes sobre saúde menstrual em um só lugar.
 
-Com Node 24 e as dependências do package-lock.json instaladas, rode `npx expo start --go` e abra o QR Code em uma versão compatível do Expo Go. Para uma prévia sem persistência, use `npm run web`. Em uma cópia nova, restaure as dependências com `npm ci`.
+## ✨ Funcionalidades
 
-Na primeira tela, escolha **Explorar com dados de exemplo**. Altere um sintoma no Diário e confira a aba Dados. O botão inferior encerra a demonstração e descarta suas alterações. Para começar com o histórico pessoal, abra Calendário, escolha a data e marque Início no Diário. Repita no primeiro dia de cada menstruação. Fluxo e Fim são marcações diárias. O app não preenche datas intermediárias.
+- **Calendário menstrual:** acompanhamento do ciclo e estimativas das próximas menstruações.
+- **Diário pessoal:** registro de sintomas, humor, cólicas, sono e níveis de energia.
+- **Estatísticas:** visualização do histórico menstrual e identificação de padrões recorrentes.
+- **Conteúdo educativo:** informações sobre o ciclo menstrual e suas diferentes fases.
+- **Relatórios:** organização dos registros para consulta e compartilhamento.
+- **Privacidade:** armazenamento local, bloqueio de acesso e gerenciamento dos dados pessoais.
 
-O escudo abre as preferências, o bloqueio e a exclusão. O PDF inclui campos ocultos e é compartilhado pelo menu do sistema. Cópias exportadas ficam fora do controle do Cicla.
+## 🛠️ Tecnologias utilizadas
 
-## Código e backend
+- React Native
+- Expo SDK 58
+- TypeScript
+- Expo Router
+- Zustand
+- Expo SecureStore
+- Expo SQLite
+- React Hook Form
+- Zod
 
-- `src/app` contém as rotas. `src/app/_layout.tsx` controla o estado local, o bloqueio e a demonstração.
-- `src/model.ts` contém os tipos State, Diary e Entry. Cada chave do diário é uma data civil local AAAA-MM-DD. Valores ausentes representam informações desconhecidas. Os valores de interface ainda estão em português. Definam códigos estáveis e versionados antes de expor um contrato de API.
-- `src/storage.ts` concentra leitura e gravação local via SecureStore. Os blocos têm até cinco dias. O índice dos meses também fica no SecureStore. Avaliar migração para banco criptografado antes de suportar históricos extensos. O bloqueio protege a interface. Não impede capturas de tela.
-- `src/app/(tabs)/guide.tsx` exibe respostas fixas com fontes. Para IA, combinar endpoint, autenticação, limites de uso e política de retenção. Manter chaves do provedor no servidor. Enviar somente a pergunta por padrão. Não incluir o diário automaticamente.
-- Não há sincronização. Se for adicionada, separar preferências do aparelho dos registros, definir consentimento, revogação, conflitos e exclusão remota. Nunca sincronizar a demonstração.
-- `src/report.ts` gera o relatório com dados de opções predefinidas. Escapar qualquer texto livre antes de adicioná-lo ao HTML no futuro.
+## 🚀 Executando o projeto
 
-## Limites
+**1. Clone o repositório**
 
-A previsão usa a média arredondada dos últimos seis intervalos disponíveis entre inícios. Antes do segundo início, usa 28 dias. A estimativa de ovulação subtrai 14 dias e a janela inclui os cinco dias anteriores. A regra não identifica ciclos atípicos, registros perdidos ou uso de contraceptivos hormonais. Não usar para evitar gravidez. Revisão clínica pendente.
+```bash
+git clone URL_DO_REPOSITORIO
+```
 
-O destaque de recorrência procura o primeiro sintoma repetido nos cinco dias anteriores a pelo menos dois dos últimos três ciclos completos do período selecionado. O denominador inclui dias com qualquer registro. Não mede risco nem compara taxas com o restante do ciclo.
+**2. Acesse a pasta**
 
-## Validação
+```bash
+cd cicla
+```
 
-- `node --test tests/model.test.mjs`
-- `npx tsc --noEmit`
-- `npx expo lint`
-- `npx expo export --platform android --platform ios --output-dir .expo/native`
+**3. Instale as dependências**
 
-Antes de distribuir, testar em Android e iOS o reinício com dados salvos, retorno do segundo plano, cancelamento da autenticação, exportação e abertura do PDF no destino, exclusão e reinício após exclusão. Testar Face ID em uma build própria. Revisar os alertas do npm audit e a privacidade no seletor de aplicativos.
+```bash
+npm ci
+```
 
+**4. Inicie o aplicativo**
+
+```bash
+npx expo start --go
+```
+
+Abra o QR Code utilizando uma versão compatível do Expo Go.
+
+## 🧪 Demonstração
+
+O aplicativo disponibiliza uma experiência de demonstração com dados fictícios, permitindo explorar as funcionalidades sem precisar cadastrar informações pessoais.
+
+## 🔒 Privacidade e segurança
+
+O Cicla foi desenvolvido com foco na privacidade das informações menstruais e pessoais.
+
+Nesta versão, os registros são armazenados localmente no dispositivo, sem necessidade de conta ou sincronização com servidores.
+
+## 📌 Status do projeto
+
+**MVP em desenvolvimento.**
+
+O objetivo é evoluir continuamente a experiência, aprimorar as funcionalidades de acompanhamento menstrual e explorar recursos de análise personalizada.
+
+---
+
+Desenvolvido com 💜 utilizando React Native e TypeScript.
